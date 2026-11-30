@@ -43,6 +43,15 @@ jobs:
           GITLAB_REMOTE: git@gitlab.com:BENDER_5000/buscador-juguetes.git
         run: |
           git remote add mirror "$GITLAB_REMOTE" || git remote set-url mirror "$GITLAB_REMOTE"
+
+          # actions/checkout puede dejar un HEAD separado: empujamos el SHA explícitamente.
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            git push --force mirror "$GITHUB_SHA:refs/tags/${GITHUB_REF#refs/tags/}"
+          else
+            git push --force mirror "$GITHUB_SHA:refs/heads/${GITHUB_REF#refs/heads/}"
+          fi
+
+          # Sincroniza también el resto de ramas locales.
           git push --force mirror "refs/heads/*:refs/heads/*"
           git push --force mirror "refs/tags/*:refs/tags/*"
           echo "Espejo GitHub → GitLab completado"
