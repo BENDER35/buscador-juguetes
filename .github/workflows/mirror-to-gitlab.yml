@@ -1,0 +1,48 @@
+name: Espejo a GitLab
+
+# Empuja todas las ramas y etiquetas a GitLab. GitLab CI hace el camino inverso.
+# Al empujar las MISMAS referencias Git no se crean commits nuevos: no hay bucle.
+
+on:
+  push:
+    branches:
+      - "**"
+    tags:
+      - "**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    name: GitHub → GitLab
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener historial completo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar deploy key
+        env:
+          DEPLOY_KEY: ${{ secrets.GITLAB_DEPLOY_KEY }}
+        run: |
+          if [ -z "$DEPLOY_KEY" ]; then
+            echo "Falta el secreto GITLAB_DEPLOY_KEY" >&2
+            exit 1
+          fi
+          mkdir -p "$HOME/.ssh"
+          chmod 700 "$HOME/.ssh"
+          printf '%s\n' "$DEPLOY_KEY" > "$HOME/.ssh/id_ed25519"
+          chmod 600 "$HOME/.ssh/id_ed25519"
+          ssh-keyscan gitlab.com >> "$HOME/.ssh/known_hosts"
+
+      - name: Empujar referencias
+        env:
+          GITLAB_REMOTE: git@gitlab.com:BENDER_5000/buscador-juguetes.git
+        run: |
+          git remote add mirror "$GITLAB_REMOTE" || git remote set-url mirror "$GITLAB_REMOTE"
+          git push --force mirror "refs/heads/*:refs/heads/*"
+          git push --force mirror "refs/tags/*:refs/tags/*"
+          echo "Espejo GitHub → GitLab completado"

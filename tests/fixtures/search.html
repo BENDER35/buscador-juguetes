@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Resultados de prueba — Tienda Demo</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "Product",
+        "name": "Peluche oso de peluche suave",
+        "url": "/producto/oso",
+        "image": "/img/oso.jpg",
+        "description": "Peluche infantil de 25 cm",
+        "aggregateRating": { "ratingValue": "4.6" },
+        "offers": { "@type": "Offer", "price": "19,99 €", "priceCurrency": "EUR" }
+      },
+      {
+        "@type": "Product",
+        "name": "Juego de bloques de madera",
+        "url": "/producto/bloques",
+        "image": "/img/bloques.jpg",
+        "offers": { "@type": "Offer", "price": "1.299,00 EUR", "priceCurrency": "EUR" }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <article itemtype="https://schema.org/Product" itemscope>
+    <a itemprop="url" href="/producto/muneca"><span itemprop="name">Muñeca articulada</span></a>
+    <meta itemprop="price" content="29.95">
+    <meta itemprop="priceCurrency" content="EUR">
+    <img itemprop="image" src="/img/muneca.jpg">
+  </article>
+  <div class="card">
+    <h3>Coche de juguete</h3>
+    <span class="price">$12.50</span>
+    <a href="/producto/coche">Ver</a>
+  </div>
+</body>
+</html>

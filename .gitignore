@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+bin/
+obj/
+publish/
+*.zip
+resultados.csv
+resultados.json
+resultados.md
+peluches.csv
+duplo.csv

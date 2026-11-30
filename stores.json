@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "defaults": {
+    "query_param": "q",
+    "page_param": "page",
+    "page_start": 1,
+    "headers": {
+      "Accept-Language": "es-ES,es;q=0.9,en;q=0.8"
+    }
+  },
+  "stores": [
+    {
+      "id": "amazon_es",
+      "name": "Amazon.es",
+      "country": "ES",
+      "search_url": "https://www.amazon.es/s",
+      "query_param": "k",
+      "page_param": "page",
+      "page_start": 1,
+      "enabled": true,
+      "currency_hint": "EUR",
+      "selectors": {
+        "card": "div[data-component-type='s-search-result']",
+        "title": "h2",
+        "price": "span.a-price > span.a-offscreen",
+        "link": "a.a-link-normal[href]",
+        "image": "img.s-image"
+      }
+    },
+    {
+      "id": "carrefour_es",
+      "name": "Carrefour España",
+      "country": "ES",
+      "search_url": "https://www.carrefour.es/supermercado/search/",
+      "query_param": "q",
+      "page_param": "page",
+      "page_start": 1,
+      "enabled": true,
+      "currency_hint": "EUR"
+    },
+    {
+      "id": "alcampo_es",
+      "name": "Alcampo",
+      "country": "ES",
+      "search_url": "https://www.alcampo.es/supermercado/search",
+      "query_param": "text",
+      "page_param": "page",
+      "page_start": 1,
+      "enabled": true,
+      "currency_hint": "EUR"
+    },
+    {
+      "id": "dia_es",
+      "name": "Dia",
+      "country": "ES",
+      "search_url": "https://www.dia.es/supermercado/search",
+      "query_param": "q",
+      "page_param": "page",
+      "page_start": 1,
+      "enabled": true,
+      "currency_hint": "EUR"
+    },
+    {
+      "id": "eroski_es",
+      "name": "Eroski",
+      "country": "ES",
+      "search_url": "https://www.eroski.es/es/search/",
+      "query_param": "query",
+      "page_param": "page",
+      "page_start": 1,
+      "enabled": true,
+      "currency_hint": "EUR"
+    },
+    {
+      "id": "lidl_es",
+      "name": "Lidl España",
+      "country": "ES",
+      "search_url": "https://www.lidl.es/es/buscar.htm",
+      "query_param": "query",
+      "page_param": "page",
+      "page_start": 1,
+      "enabled": true,
+      "currency_hint": "EUR"
+    },
+    {
+      "id": "fnac_es",
+      "name": "Fnac España",
+      "country": "ES",
+      "search_url": "https://www.fnac.es/Search/Resultados",
+      "query_param": "word",
+      "page_param": "Page",
+      "page_start": 1,
+      "enabled": true,
+      "currency_hint": "EUR"
+    },
+    {
+      "id": "worten_es",
+      "name": "Worten",
+      "country": "ES",
+      "search_url": "https://www.worten.es/search",
+      "query_param": "q",
+      "page_param": "page",
+      "page_start": 1,
+      "enabled": true,
+      "currency_hint": "EUR"
+    },
+    {
+      "id": "mediamarkt_es",
+      "name": "MediaMarkt España",
+      "country": "ES",
+      "search_url": "https://www.mediamarkt.es/es/search.html",
+      "query_param": "query",
+      "page_param": "page",
+      "page_start": 1,
+      "enabled": true,
+      "currency_hint": "EUR"
+    },
+    {
+      "id": "elcorteingles_es",
+      "name": "El Corte Inglés",
+      "country": "ES",
+      "search_url": "https://www.elcorteingles.es/search/",
+      "query_param": "s",
+      "page_param": "page",
+      "page_start": 1,
+      "enabled": true,
+      "currency_hint": "EUR"
+    },
+    {
+      "id": "juguetronica_es",
+      "name": "Juguetronica",
+      "country": "ES",
+      "search_url": "https://www.juguetronica.com/buscar",
+      "query_param": "q",
+      "page_param": "page",
+      "page_start": 1,
+      "enabled": true,
+      "currency_hint": "EUR"
+    },
+    {
+      "id": "amazon_com",
+      "name": "Amazon.com",
+      "country": "US",
+      "search_url": "https://www.amazon.com/s",
+      "query_param": "k",
+      "page_param": "page",
+      "page_start": 1,
+      "enabled": true,
+      "currency_hint": "USD",
+      "selectors": {
+        "card": "div[data-component-type='s-search-result']",
+        "title": "h2",
+        "price": "span.a-price > span.a-offscreen",
+        "link": "a.a-link-normal[href]",
+        "image": "img.s-image"
+      }
+    },
+    {
+      "id": "walmart_us",
+      "name": "Walmart",
+      "country": "US",
+      "search_url": "https://www.walmart.com/search",
+      "query_param": "q",
+      "page_param": "page",
+      "page_start": 1,
+      "enabled": true,
+      "currency_hint": "USD"
+    },
+    {
+      "id": "target_us",
+      "name": "Target",
+      "country": "US",
+      "search_url": "https://www.target.com/s",
+      "query_param": "searchTerm",
+      "page_param": "page",
+      "page_start": 1,
+      "enabled": true,
+      "currency_hint": "USD"
+    },
+    {
+      "id": "bestbuy_us",
+      "name": "Best Buy",
+      "country": "US",
+      "search_url": "https://www.bestbuy.com/site/searchpage.jsp",
+      "query_param": "st",
+      "page_param": "page",
+      "page_start": 1,
+      "enabled": true,
+      "currency_hint": "USD"
+    },
+    {
+      "id": "amazon_mx",
+      "name": "Amazon México",
+      "country": "MX",
+      "search_url": "https://www.amazon.com.mx/s",
+      "query_param": "k",
+      "page_param": "page",
+      "page_start": 1,
+      "enabled": true,
+      "currency_hint": "MXN",
+      "selectors": {
+        "card": "div[data-component-type='s-search-result']",
+        "title": "h2",
+        "price": "span.a-price > span.a-offscreen",
+        "link": "a.a-link-normal[href]",
+        "image": "img.s-image"
+      }
+    }
+  ]
+}

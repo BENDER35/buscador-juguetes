@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "defaults": { "query_param": "q", "page_param": "page", "page_start": 1 },
+  "stores": [
+    {
+      "id": "demo_local",
+      "name": "Tienda Demo (local)",
+      "country": "ES",
+      "search_url": "http://127.0.0.1:8765/tests/fixtures/search.html",
+      "query_param": "q",
+      "enabled": true,
+      "currency_hint": "EUR",
+      "selectors": {
+        "card": "div.card",
+        "title": "h3",
+        "price": "span.price",
+        "link": "a[href]"
+      }
+    }
+  ]
+}
