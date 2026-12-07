@@ -1,4 +1,9 @@
-# Buscador de juguetes infantiles multi-tienda
+# Mirror Status
+- GitHub: https://github.com/BENDER35/busq_juginf_7000
+- GitLab: https://gitlab.com/BENDER_5000/busq_juginf_7000
+
+This project is mirrored between GitHub and GitLab for backup and accessibility.
+
 
 Herramienta de línea de comandos que busca juguetes en un **catálogo configurable** de tiendas, supermercados e hipermercados, y devuelve resultados normalizados (tienda, producto, precio, moneda, enlace, imagen y valoración).
 
@@ -131,3 +136,49 @@ bash verify_mirror.sh
 ## Releases
 
 Los paquetes ZIP de cada versión se publican en la pestaña *Releases* de GitHub y en *Releases* de GitLab.
+
+
+## Uso en Windows
+
+- **WSL2 (recomendado):** `wsl --install`, después abre Ubuntu y ejecuta los scripts `.sh` como en Linux.
+- **PowerShell nativo:** los scripts de espejo tienen versión `.ps1` en `scripts/`:
+
+```powershell
+$env:GITLAB_TOKEN = "tu-token-de-gitlab"
+.\scripts\mirror-to-gitlab.ps1
+$env:GH_TOKEN = "tu-token-de-github"
+.\scripts\mirror-to-github.ps1
+```
+
+- Si el script principal solo existe en Bash, ejecútalo desde WSL o Git Bash.
+
+
+## Uso en Android
+
+- **Termux (recomendado):** instala Termux desde F-Droid y ejecuta `pkg update && pkg install git openssh`; después clona el repositorio con `git clone <url>`.
+- **Scripts de espejo para Termux:** están en `scripts/` con el sufijo `.termux.sh`:
+
+```bash
+export GITLAB_TOKEN="tu-token-de-gitlab"
+./scripts/mirror-to-gitlab.termux.sh
+export GH_TOKEN="tu-token-de-github"
+./scripts/mirror-to-github.termux.sh
+```
+
+- Los scripts `.sh` originales también funcionan en Termux. Si alguna herramienta requiere escritorio, usa `proot-distro install ubuntu`.
+
+
+## Versión Windows (.NET)
+
+El espejo también está implementado en C#/.NET 10 en `dotnet/MirrorNet`:
+
+```powershell
+cd dotnet\MirrorNet
+dotnet publish -c Release -r win-x64 --self-contained false
+$env:GITLAB_TOKEN = "tu-token-de-gitlab"
+.\bin\Release\net10.0\win-x64\publish\MirrorNet.exe --to=gitlab
+$env:GH_TOKEN = "tu-token-de-github"
+.\bin\Release\net10.0\win-x64\publish\MirrorNet.exe --to=github
+```
+
+Los repositorios de destino ya vienen configurados en `mirror.json`; también puedes indicarlos con `--repo=owner/name.git`.
