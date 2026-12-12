@@ -1,57 +1,36 @@
-name: Espejo a GitLab
-
-# Empuja todas las ramas y etiquetas a GitLab. GitLab CI hace el camino inverso.
-# Al empujar las MISMAS referencias Git no se crean commits nuevos: no hay bucle.
+name: Mirror GitHub -> GitLab
 
 on:
   push:
-    branches:
-      - "**"
-    tags:
-      - "**"
+    branches: ['**']
+    tags: ['**']
+  schedule:
+    - cron: '23 */6 * * *'
   workflow_dispatch:
+
+concurrency:
+  group: mirror-to-gitlab-${{ github.repository }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
   mirror:
-    name: GitHub → GitLab
+    name: GitHub -> GitLab (sin force)
     runs-on: ubuntu-latest
     steps:
-      - name: Obtener historial completo
-        uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - name: Configurar deploy key
+      - name: Empujar ramas y etiquetas a GitLab
         env:
-          DEPLOY_KEY: ${{ secrets.GITLAB_DEPLOY_KEY }}
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+          GITLAB_MIRROR_TOKEN: ${{ secrets.GITLAB_MIRROR_TOKEN }}
+          GL_TOKEN: ${{ secrets.GL_TOKEN }}
         run: |
-          if [ -z "$DEPLOY_KEY" ]; then
-            echo "Falta el secreto GITLAB_DEPLOY_KEY" >&2
-            exit 1
+          if [ -z "${GITLAB_TOKEN:-}${GITLAB_MIRROR_TOKEN:-}${GL_TOKEN:-}" ]; then
+            echo "::warning::Falta GITLAB_TOKEN/GITLAB_MIRROR_TOKEN en Secrets: espejo omitido (configuralo, ver PLATAFORMAS.md)"
+            exit 0
           fi
-          mkdir -p "$HOME/.ssh"
-          chmod 700 "$HOME/.ssh"
-          printf '%s\n' "$DEPLOY_KEY" > "$HOME/.ssh/id_ed25519"
-          chmod 600 "$HOME/.ssh/id_ed25519"
-          ssh-keyscan gitlab.com >> "$HOME/.ssh/known_hosts"
-
-      - name: Empujar referencias
-        env:
-          GITLAB_REMOTE: git@gitlab.com:BENDER_5000/buscador-juguetes.git
-        run: |
-          git remote add mirror "$GITLAB_REMOTE" || git remote set-url mirror "$GITLAB_REMOTE"
-
-          # actions/checkout puede dejar un HEAD separado: empujamos el SHA explícitamente.
-          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
-            git push --force mirror "$GITHUB_SHA:refs/tags/${GITHUB_REF#refs/tags/}"
-          else
-            git push --force mirror "$GITHUB_SHA:refs/heads/${GITHUB_REF#refs/heads/}"
-          fi
-
-          # Sincroniza también el resto de ramas locales.
-          git push --force mirror "refs/heads/*:refs/heads/*"
-          git push --force mirror "refs/tags/*:refs/tags/*"
-          echo "Espejo GitHub → GitLab completado"
+          bash scripts/mirror.sh --to gitlab
